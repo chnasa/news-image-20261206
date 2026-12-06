@@ -120,7 +120,7 @@ def render():
            font=SANS(19), fill=(215, 220, 232))
 
     # ================= SUNDAY IN NUMBERS (y 116-200) =================
-    d.text((M, 120), "SUNDAY IN NUMBERS", font=SANS_B(15), fill=(150, 110, 20))
+    d.text((M, 118), "SUNDAY IN NUMBERS", font=SANS_B(15), fill=(150, 110, 20))
     nums = [
         ("26", "dead in the Fujian tunnel fire"),
         ("8", "dead in the Reko Diq mine raid"),
@@ -134,9 +134,9 @@ def render():
         x = M + i * col_w
         if i:
             d.line([x - 6, 144, x - 6, 192], fill=LINE, width=1)
-        d.text((x, 138), big, font=SANS_B(29), fill=NAVY)
-        block(x, 170, wrap(lab, SANS(12), col_w - 12), SANS(12), GREY, 13)
-    d.line([M, 200, W - M, 200], fill=GOLD, width=2)
+        d.text((x, 136), big, font=SANS_B(29), fill=NAVY)
+        block(x, 166, wrap(lab, SANS(12), col_w - 12), SANS(12), GREY, 13)
+    d.line([M, 192, W - M, 192], fill=GOLD, width=2)
 
     # ================= HERO illustrations =================
     def hero1(x, y, w, h):
@@ -246,14 +246,14 @@ def render():
          "A blow to a flagship mining project.",
          "Jist Feed", "CONFIRMED"),
     ]
-    HY, HH, HW, HGAP = 206, 262, 318, 11
+    HY, HH, HW, HGAP = 198, 250, 318, 11
     for i, (n, art, title, deck, why, src, st) in enumerate(heroes):
         x = M + i * (HW + HGAP)
         d.rectangle([x, HY, x + HW, HY + HH], fill=PAPER,
                     outline=LINE, width=1)
-        art(x + 1, HY + 1, HW - 2, 104)
+        art(x + 1, HY + 1, HW - 2, 94)
         num_disc(x + 22, HY + 22, n)
-        y = HY + 112
+        y = HY + 102
         y = block(x + 12, y, wrap(title, SANS_B(19), HW - 24), SANS_B(19),
                   INK, 22) + 4
         y = block(x + 12, y, wrap(deck, SANS(14), HW - 24), SANS(14),
@@ -326,47 +326,48 @@ def render():
 
     grid = [
         (4, (40, 70, 130), "USA \u00b7 DEFENCE", "F-16 down near Strait of Hormuz",
-         "Pilot saved by uncrewed boat.", "Jist Feed", "CONFIRMED"),
+         "Pilot saved by drone boat.", "Jist Feed", "CONFIRMED"),
         (5, (30, 120, 70), "GAMBIA \u00b7 ELECTION", "Gambia votes with marbles",
          "Barrow seeks a third term.", "Jist Feed", "CONFIRMED"),
         (6, (170, 50, 50), "USA \u00b7 ECONOMY", "US sheds 6,000 jobs in November",
          "Wall Street falls sharply.", "Jist Feed", "CONFIRMED"),
-        (7, (120, 60, 140), "INDIA \u00b7 CULTURE", "Mehndi joins UNESCO heritage list",
+        (7, (120, 60, 140), "INDIA \u00b7 CULTURE", "Mehndi on UNESCO heritage list",
          "Shared with 16 Arab states.", "Jist Feed", "CONFIRMED"),
         (8, (20, 110, 120), "GAZA \u00b7 FLOODS", "Floods swamp 20,000 Gaza tents",
          "Child, 5, drowns in storm.", "Jist Feed", "CONFIRMED"),
         (9, (30, 50, 100), "SPACE \u00b7 ESA", "Gaia maps 2 billion stars",
-         "Half of ESA's 11-year dataset.", "iqmia", "CONFIRMED"),
+         "Half the 11-year dataset.", "iqmia", "CONFIRMED"),
         (10, (90, 90, 95), "GAZA \u00b7 CONFLICT", "IDF kills two Hamas operatives",
          "In Gaza City and Khan Yunis.", "iqmia", "CONFIRMED"),
         (11, (190, 100, 20), "IRAN \u00b7 NUCLEAR", "Iran hints at nuclear doctrine shift",
-         "Araghchi: 'dangerous moment'.", "iqmia", "OFFICIAL"),
+         "Araghchi warns of danger.", "iqmia", "OFFICIAL"),
         (12, (110, 80, 60), "THE HAGUE \u00b7 ICC", "Witness: Duterte ran Davao police",
          "Testimony at the ICC.", "iqmia", "CONFIRMED"),
         (13, (40, 110, 60), "ISRAEL \u00b7 POLITICS", "Eisenkot set to announce coalition",
          "With or without UTJ.", "iqmia", "TODAY"),
     ]
-    GW, GH, GGAP = 188, 96, 8
+    GW, GH, GGAP = 188, 116, 8
     GX0 = (W - (5 * GW + 4 * GGAP)) // 2
-    GY0 = 476
+    GY0 = 456
     for k, (n, bg, kick, title, deck, src, st) in enumerate(grid):
         row, col = divmod(k, 5)
         x = GX0 + col * (GW + GGAP)
         y = GY0 + row * (GH + 4)
         d.rectangle([x, y, x + GW, y + GH], fill=PAPER, outline=LINE, width=1)
-        glyph(n, x + 1, y + 1, GW - 2, 26, bg)
-        num_disc(x + 18, y + 14, n, r=11)
-        d.text((x + 7, y + 29), kick, font=SANS_B(10), fill=NAVY)
-        block(x + 7, y + 42, wrap(title, SANS_B(13), GW - 14), SANS_B(13),
-              INK, 14)
-        d.text((x + 7, y + 71), deck, font=SANS(11), fill=(60, 60, 60))
-        d.text((x + 7, y + GH - 13), src + "  \u00b7  " + st,
+        glyph(n, x + 1, y + 1, GW - 2, 22, bg)
+        num_disc(x + 17, y + 12, n, r=10)
+        d.text((x + 7, y + 27), kick, font=SANS_B(11), fill=NAVY)
+        block(x + 7, y + 41, wrap(title, SANS_B(15), GW - 14), SANS_B(15),
+              INK, 17)
+        block(x + 7, y + 76, wrap(deck, SANS(12), GW - 14), SANS(12),
+              (60, 60, 60), 14)
+        d.text((x + 7, y + GH - 12), src + "  \u00b7  " + st,
                font=SANS(10), fill=GREY)
 
-    # ================= MAP (y 678-800) =================
-    d.text((M, 678), "WHERE IT HAPPENED  \u2014  STORIES 1\u201313",
+    # ================= MAP (y 692-800) =================
+    d.text((M, 692), "WHERE IT HAPPENED  \u2014  STORIES 1\u201313",
            font=SANS_B(15), fill=NAVY)
-    MX0, MY0, MW, MH = M, 696, CW, 104
+    MX0, MY0, MW, MH = M, 708, CW, 88
 
     def ll(lon, lat):
         return (MX0 + (lon + 170) / 360.0 * MW,
@@ -404,23 +405,29 @@ def render():
             5: (-16, 13), 6: (-77, 39), 7: (79, 26), 8: (34, 31),
             9: (8, 50), 10: (36, 33), 11: (51, 35), 12: (4, 52),
             13: (35, 32)}
-    pin_off = {4: (10, 12), 7: (8, -12), 10: (10, 10), 11: (0, -12),
-               12: (-10, 10), 13: (-8, -10)}
+    # Spread the Europe / Middle-East cluster (pins 3, 4, 8, 10, 11, 13
+    # sit within a few degrees of each other); leader lines point from
+    # each disc back to its true location. Pins 1, 2, 5, 6, 7 stay put.
+    pin_off = {3: (0, -18), 4: (20, 10), 7: (0, -14), 8: (-22, -10),
+               9: (14, -12), 10: (18, 14), 11: (-20, -14), 12: (-14, 12),
+               13: (-2, 22)}
     for n, (lo, la) in pins.items():
         px, py = ll(lo, la)
         ox, oy = pin_off.get(n, (0, 0))
-        px, py = px + ox, py + oy
-        d.ellipse([px - 10, py - 10, px + 10, py + 10], fill=GOLD,
+        qx, qy = px + ox, py + oy
+        if (ox, oy) != (0, 0):
+            d.line([px, py, qx, qy], fill=NAVY, width=1)
+        d.ellipse([qx - 9, qy - 9, qx + 9, qy + 9], fill=GOLD,
                   outline=NAVY, width=2)
-        fb = SANS_B(12)
+        fb = SANS_B(11)
         t = str(n)
-        d.text((px - d.textlength(t, font=fb) / 2, py - 8), t, font=fb,
+        d.text((qx - d.textlength(t, font=fb) / 2, qy - 8), t, font=fb,
                fill=NAVY)
 
-    # ================= ALSO ON SUNDAY 14-25 (y 806-980) =================
-    d.text((M, 806), "ALSO ON SUNDAY  \u2014  14\u201325",
+    # ================= ALSO ON SUNDAY 14-25 (y 804-980) =================
+    d.text((M, 804), "ALSO ON SUNDAY  \u2014  14\u201325",
            font=SANS_B(15), fill=NAVY)
-    d.line([M, 824, W - M, 824], fill=GOLD, width=2)
+    d.line([M, 822, W - M, 822], fill=GOLD, width=2)
     briefs = [
         (14, "Venezuela: opposition convoy stoned"),
         (15, "Australia: surfer killed by shark"),
@@ -437,24 +444,29 @@ def render():
     ]
 
     def fit_font(text, size, max_w):
-        # shrink from 22px only if the line would overflow the column
-        while size > 18:
-            fo = SANS_B(size)
+        # Regular (not bold) at 22px: narrower, so long lines stay at
+        # full size instead of shrinking; shrink only if still too wide.
+        while size > 19:
+            fo = SANS(size)
             if d.textlength(text, font=fo) <= max_w:
                 return fo
             size -= 1
-        return SANS_B(18)
+        return SANS(19)
 
     col_w = CW // 2 - 4
     col_x = [M, M + CW // 2 + 8]
     for k, (n, txt) in enumerate(briefs):
         col, row = divmod(k, 6)
         x = col_x[col]
-        y = 830 + row * 25
+        y = 828 + row * 26
         nf = SANS_B(22)
-        d.text((x, y), str(n) + ".", font=nf, fill=(150, 110, 20))
-        d.text((x + 38, y), txt,
-               font=fit_font(txt, 22, col_w - 38), fill=INK)
+        num = str(n) + "."
+        d.text((x, y), num, font=nf, fill=(150, 110, 20))
+        # measure the number so the text never touches it (v1 bug:
+        # fixed 38px gap was narrower than "14." at 22px bold)
+        nw = d.textlength(num, font=nf)
+        d.text((x + nw + 10, y), txt,
+               font=fit_font(txt, 22, col_w - nw - 10), fill=INK)
 
     # ================= DATE CHECK + FOOTER =================
     d.line([M, 984, W - M, 984], fill=LINE, width=1)
